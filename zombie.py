@@ -186,7 +186,6 @@ class Zombie:
 
         root = chase_if_boy_near_or_wander = Selector('소년이가까지있으면 추적 아미녕 방황', chase_boy, wander)
 
-
         a5 = Action('순찰위치 가져오기', self.get_patrol_location)
         #root = partrol = Sequence('순찰', a5, a2)
 
