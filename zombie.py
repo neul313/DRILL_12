@@ -190,10 +190,21 @@ class Zombie:
         a5 = Action('순찰위치 가져오기', self.get_patrol_location)
         #root = partrol = Sequence('순찰', a5, a2)
 
+        c2 = Condition('공이 소년보다 많은가?', self.check_ball_count)
+        #a4가 추적
+        chase2 = Sequence('추적 로직', c2, a4)
+        run = Action('소년에게서 도망', self.zombie_away_from_boy)
+
+        chase_or_run = Selector('추적 또는 도망', chase2, run)
+
+        finish = Sequence('근거리 상호작용', c1, chase_or_run)
+
+        root = Selector('메인 로직', finish, wander)
+
         self.bt = BehaviorTree(root)
 
 
-    def count(self):
+    def check_ball_count(self):
         if self.ball_count > common.boy.ball_count:
             return BehaviorTree.SUCCESS
         else:
