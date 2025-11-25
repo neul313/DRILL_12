@@ -119,6 +119,10 @@ class Zombie:
         else:
             return BehaviorTree.RUNNING
 
+    def zombie_away_from_boy(self):
+        self.state = 'Walk'
+
+
 
 
 
