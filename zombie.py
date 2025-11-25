@@ -122,7 +122,15 @@ class Zombie:
     def zombie_away_from_boy(self):
         self.state = 'Walk'
 
+        dx = self.x - common.boy.x
+        dy = self.y - common.boy.y
 
+        target_x = self.x + dx
+        target_y = self.y + dy
+
+        self.move_little_to(target_x, target_y)
+
+        return BehaviorTree.RUNNING
 
 
 
