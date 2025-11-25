@@ -176,9 +176,13 @@ class Zombie:
 
 
         a5 = Action('순찰위치 가져오기', self.get_patrol_location)
-        root = partrol = Sequence('순찰', a5, a2)
+        #root = partrol = Sequence('순찰', a5, a2)
 
         self.bt = BehaviorTree(root)
 
 
-
+    def count(self):
+        if self.ball_count > common.boy.ball_count:
+            return BehaviorTree.SUCCESS
+        else:
+            return BehaviorTree.FAIL
